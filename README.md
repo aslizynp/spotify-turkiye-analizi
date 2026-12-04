@@ -10,7 +10,7 @@ Türkiye'nin Spotify Top 50 listesini global listeyle karşılaştıran bir veri
 - **Daha kalıcı:** Bir şarkı Türkiye listesinde ortalama 55,6 gün, global listede 32,3 gün kalıyor (yaklaşık 1,7 kat).
 - **Biraz daha enerjik ve neşeli:** Türkiye listesi; dans edilebilirlik, enerji ve neşe puanlarında globalin biraz önünde.
 - **Uzun soluklu bir lider:** BLOK3'ün "aklına ben gelicem" şarkısı yaklaşık 580 günlük dönemin 519 gününde listede kaldı, ama hiç 1 numaraya çıkmadı.
-- **Kümeleme ile aynı sonuç, farklı yoldan:** Şarkılar ses özelliklerine göre k-means ile 4 gruba ayrıldığında, Türkiye listesinde "neşeli dans" şarkılarının payı globalden yüksek (%40,8'e karşı %34,7), "sakin akustik" şarkıların payı ise düşük (%14,5'e karşı %20,6).
+- **Kümeleme ile aynı sonuç, farklı yoldan:** Şarkılar ses özelliklerine göre k-means ile 4 gruba ayrıldığında, Türkiye listesinde "neşeli dans" şarkılarının payı globalden yüksek (%40,8'e karşı %34,7), "sakin akustik" şarkıların payı ise düşük (%14,5'e karşı %20,6). Dağılım farkı ki-kare testiyle anlamlı (p = 0,014).
 
 ## Veri
 
@@ -74,7 +74,11 @@ Türkiye listesinde en uzun kalan şarkı BLOK3'ün "aklına ben gelicem"i (519 
 
 ![Küme profilleri](images/6_kume_profilleri.png)
 
-Türkiye listesinde **neşeli dans** şarkılarının payı globalden 6 puan yüksek, **sakin akustik** şarkıların payı ise 6 puan düşük. Diğer iki grupta listeler birbirine yakın. Bu, 3. bulgudaki "biraz daha enerjik ve neşeli" eğiliminin nereden geldiğini gösteriyor: farkı, şarkıların hepsinin biraz kayması değil, neşeli dans ve sakin akustik gruplarının paylarının yer değiştirmesi yaratıyor.
+Türkiye listesinde **neşeli dans** şarkılarının payı globalden 6 puan yüksek, **sakin akustik** şarkıların payı ise 6 puan düşük. Diğer iki grupta listeler birbirine yakın.
+
+**Fark tesadüf mü?** Ki-kare bağımsızlık testine göre Türkiye ve global listenin kümelere dağılımı anlamlı şekilde farklı (χ² = 10,6, p = 0,014; 10 ortak şarkı çıkarıldığında da p = 0,013). Kümeler tek tek test edildiğinde en net fark sakin akustik grubunda (Bonferroni düzeltmesiyle p = 0,02); neşeli dans farkı ise düzeltme sonrası sınırda (p = 0,10), yani bir eğilim olarak okunmalı.
+
+Bu, 3. bulgudaki "biraz daha enerjik ve neşeli" eğiliminin nereden geldiğini gösteriyor: farkı, şarkıların hepsinin biraz kayması değil, neşeli dans ve sakin akustik gruplarının paylarının yer değiştirmesi yaratıyor.
 
 ![Küme dağılımı](images/7_kume_dagilimi.png)
 
@@ -84,6 +88,7 @@ Türkiye listesinde **neşeli dans** şarkılarının payı globalden 6 puan yü
 - Veri setinde bazı günler eksik; her liste yaklaşık 580 günü kapsıyor.
 - Aynı şarkının farklı sürümleri farklı Spotify kimlikleriyle listelenebiliyor; kontrolde bunun etkisinin çok küçük olduğu görüldü.
 - Dönemin başında zaten listede olan ya da sonunda hâlâ listede olan şarkıların kalma süreleri, gerçek sürelerinden kısa ölçülmüş olabilir.
+- Ses puanları 1.410 şarkının 48'inde günden güne küçük farklar gösteriyor; kümelemede ilk değer kullanıldı. Ortanca değerle tekrarlanan kümeleme aynı sonucu verdi (ARI = 0,99).
 - Kümelemede siluet skorları düşük (~0,19); şarkılar keskin sınırlı gruplar oluşturmuyor, kümeler kesin tür değil eğilim olarak okunmalı. k = 4, siluet skoru en yüksek değer olmasa da yorumlanabilirlik için seçildi ([k seçimi grafiği](images/5_k_secimi.png)).
 
 ## Projeyi çalıştırma
